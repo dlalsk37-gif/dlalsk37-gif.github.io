@@ -225,8 +225,18 @@
   <!-- 3. 작업실 -->
   <div id="sec-tasks" class="section">
     <div class="detail-panel">
+      <div class="panel-head"><h3>💼 매니저 업무</h3><span class="tag">이 기기에만 저장</span></div>
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <input type="text" id="mgrInput" class="memo-box" style="min-height:0;padding:9px 11px;flex:1" placeholder="회사 할 일을 적어 주세요" onkeydown="if(event.key==='Enter')addMgrTask()" />
+        <button class="save" style="width:auto;margin-top:0;padding:9px 14px;white-space:nowrap" onclick="addMgrTask()">+ 추가</button>
+      </div>
+      <div id="mgrList"></div>
+      <div class="item" id="mgrEmpty" style="padding:4px 0;display:none"><span>아직 등록된 업무가 없어요. 위 칸에 회사 할 일을 적어 보세요.</span></div>
+    </div>
+    <div class="detail-panel">
       <div class="panel-head"><h3>📋 돌아가고 있는 일</h3><span class="tag">자동</span></div>
       <ul class="item-list">
+        <li><strong>💼 매니저 업무</strong>회사 일과 전달 사항을 위 칸에서 체크하며 관리해요.</li>
         <li><strong>📦 정기 수령 확인</strong>열리는 자리가 생기는지 주기적으로 확인하고 있어요.</li>
         <li><strong>💊 진료 사전 안내</strong>예약 시간 전에 준비물과 함께 미리 알려 드려요.</li>
         <li><strong>🎁 정기 응모</strong>후기·회원가입이 필요 없는 것만 주 2회 응모해요.</li>
@@ -385,7 +395,7 @@ function renderRoom(id){
   if (r.links){
     html += '<div class="cta" style="margin-top:12px">'
           + '<a class="btn btn-primary" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">💬 ChatGPT</a>'
-          + '<button class="btn btn-ghost" onclick="switchTab(\'shortcut\', document.getElementById(\'tab-shortcut\'))">🐣 피클 안내</button>'
+          + '<button class="btn btn-ghost" onclick="switchTab(\'memo\', document.getElementById(\'tab-memo\'))">📝 오늘의 메모</button>'
           + '</div>';
   }
   document.getElementById('detailPanel').innerHTML = html;
@@ -430,12 +440,69 @@ function saveChecks(){
   try { localStorage.setItem('office_checks', JSON.stringify(state)); } catch (e) {}
 }
 
+function loadMgrTasks(){
+  try { return JSON.parse(localStorage.getItem('office_mgr_tasks') || '[]'); } catch (e) { return []; }
+}
+
+function saveMgrTasks(list){
+  try { localStorage.setItem('office_mgr_tasks', JSON.stringify(list)); } catch (e) {}
+}
+
+function renderMgrTasks(){
+  var list = loadMgrTasks();
+  var box = document.getElementById('mgrList');
+  var empty = document.getElementById('mgrEmpty');
+  if (!list.length){
+    box.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  var html = '';
+  for (var i = 0; i < list.length; i++){
+    var t = list[i];
+    var esc = String(t.text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    html += '<div class="check" style="align-items:center">'
+          + '<input type="checkbox" id="mgr_' + i + '"' + (t.done ? ' checked' : '') + ' onchange="toggleMgrTask(' + i + ')" />'
+          + '<label for="mgr_' + i + '" style="flex:1">' + esc + '</label>'
+          + '<button onclick="delMgrTask(' + i + ')" style="border:0;background:transparent;color:#b3a89d;font-size:13px;cursor:pointer;padding:2px 6px" aria-label="삭제">✕</button>'
+          + '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function addMgrTask(){
+  var inp = document.getElementById('mgrInput');
+  var val = (inp.value || '').trim();
+  if (!val) return;
+  var list = loadMgrTasks();
+  list.unshift({ text: val, done: false });
+  saveMgrTasks(list);
+  inp.value = '';
+  renderMgrTasks();
+}
+
+function toggleMgrTask(idx){
+  var list = loadMgrTasks();
+  if (list[idx]) list[idx].done = !list[idx].done;
+  saveMgrTasks(list);
+  renderMgrTasks();
+}
+
+function delMgrTask(idx){
+  var list = loadMgrTasks();
+  list.splice(idx, 1);
+  saveMgrTasks(list);
+  renderMgrTasks();
+}
+
 (function init(){
   try {
     document.getElementById('memoInput').value = localStorage.getItem('office_memo') || '';
     var c = JSON.parse(localStorage.getItem('office_checks') || '[]');
     for (var i = 1; i <= 3; i++) if (c[i - 1]) document.getElementById('ck' + i).checked = true;
   } catch (e) {}
+  renderMgrTasks();
   selectRoom('hq', document.querySelector('.pin.selected'));
 })();
 </script>
