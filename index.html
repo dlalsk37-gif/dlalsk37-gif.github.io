@@ -158,7 +158,7 @@
       <span class="badge">👑 미나님 전용</span>
       <span class="live">● LIVE</span>
     </div>
-    <h2>8개 파트가 대기 중이에요</h2>
+    <h2>9개 파트가 대기 중이에요</h2>
     <p>방 배지를 누르면 그 자리의 상황이 열려요. 아래 버튼으로 바로 이동할 수도 있어요.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">💬 ChatGPT</a>
@@ -178,21 +178,22 @@
   <div id="sec-map" class="section active">
     <div class="chips">
       <button class="chip on" id="motionBtn" onclick="toggleMotion()">✨ 움직임 ON</button>
-      <div class="chip">🟢 8개 파트 가동</div>
-      <div class="chip">👥 오월 + 7파트</div>
+      <div class="chip">🟢 9개 파트 가동</div>
+      <div class="chip">👥 오월 + 8파트</div>
     </div>
 
     <div class="map-card">
       <div class="map-wrap floating" id="mapWrap">
         <picture>
-          <source srcset="office-map.webp?v=3" type="image/webp" />
-          <img src="office-map.jpg?v=3" alt="오월의 3D 오피스" width="1000" height="1000" />
+          <source srcset="office-map.webp?v=4" type="image/webp" />
+          <img src="office-map.jpg?v=4" alt="오월의 3D 오피스" width="1000" height="1000" />
         </picture>
         <button class="pin selected" style="left:25%;top:23%" onclick="selectRoom('hq', this)">🎯 지휘실</button>
         <button class="pin" style="left:52%;top:15%" onclick="selectRoom('meeting', this)">🏛️ 회의실</button>
         <button class="pin" style="left:77%;top:27%" onclick="selectRoom('lounge', this)">☕ 라운지</button>
         <button class="pin" style="left:45%;top:41%" onclick="selectRoom('clinic', this)">💊 진료</button>
         <button class="pin" style="left:64%;top:42%" onclick="selectRoom('delivery', this)">📦 수령</button>
+        <button class="pin" style="left:79%;top:49%" onclick="selectRoom('manager', this)">💼 매니저</button>
         <button class="pin" style="left:31%;top:53%" onclick="selectRoom('events', this)">🎁 이벤트</button>
         <button class="pin" style="left:49%;top:60%" onclick="selectRoom('finance', this)">📈 재테크</button>
         <button class="pin" style="left:70%;top:62%" onclick="selectRoom('schedule', this)">⏰ 알림</button>
@@ -383,6 +384,16 @@ var ROOMS = {
       ["평일 모닝콜", "평일 아침 정해진 시간에 전화로 깨워 드려요."],
       ["정기·한 번짜리 알림", "미리 챙겨야 하는 일은 당일 전에 한 번 더 알려 드려요."]
     ]
+  },
+  manager: {
+    title: "💼 매니저 업무 · 회사 일",
+    status: "대기 중",
+    tag: "",
+    items: [
+      ["회사 할 일 관리", "작업실 탭의 매니저 업무 칸에서 오늘 할 일을 추가하고 완료 체크할 수 있어요."],
+      ["보안 안내", "이 기기 브라우저에만 저장돼서 회사 내용이 밖으로 나가지 않아요."]
+    ],
+    goTasks: true
   }
 };
 
@@ -396,6 +407,11 @@ function renderRoom(id){
     html += '<div class="cta" style="margin-top:12px">'
           + '<a class="btn btn-primary" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">💬 ChatGPT</a>'
           + '<button class="btn btn-ghost" onclick="switchTab(\'memo\', document.getElementById(\'tab-memo\'))">📝 오늘의 메모</button>'
+          + '</div>';
+  }
+  if (r.goTasks){
+    html += '<div class="cta" style="margin-top:12px">'
+          + '<button class="btn btn-primary" onclick="switchTab(\'tasks\', document.getElementById(\'tab-tasks\'))">💼 매니저 업무 열기</button>'
           + '</div>';
   }
   document.getElementById('detailPanel').innerHTML = html;
