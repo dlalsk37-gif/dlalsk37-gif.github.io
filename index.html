@@ -25,11 +25,11 @@
     --butter:#FDF6E4; --butter-line:#F4E8C8; --butter-deep:#A8822A; --butter-btn:#F1D585;
     --lilac:#F4EFFC; --lilac-line:#E6DBF8; --lilac-deep:#7A5FBF; --lilac-btn:#DFD0F6;
     --peach:#FDF0EA; --peach-line:#F7DED2; --peach-deep:#C0705A; --peach-btn:#F8D5C6;
-    --sky:#7FB3E8;
+    --brown:#6F4E37; --brown-dark:#4B3323;
     --shadow:0 6px 18px rgba(160,132,96,.08);
     --shadow-soft:0 2px 10px rgba(160,132,96,.06);
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(157,124,216,.12)}
   html,body{margin:0;padding:0}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
@@ -38,6 +38,7 @@
   }
   button{font-family:inherit;color:inherit}
   a{color:inherit}
+  button,.pin,.tab,.stat,.card .go,a.go{touch-action:manipulation;cursor:pointer}
   .app{max-width:480px;margin:0 auto;min-height:100vh;
     padding:0 15px calc(104px + env(safe-area-inset-bottom))}
 
@@ -46,11 +47,12 @@
     padding:calc(10px + env(safe-area-inset-top)) 1px 10px;
     background:linear-gradient(180deg,rgba(250,247,242,.98) 62%,rgba(250,247,242,0));}
   .iconbtn{width:38px;height:38px;flex:0 0 38px;border-radius:14px;background:#fff;border:1px solid var(--line);
-    display:grid;place-items:center;box-shadow:var(--shadow-soft);cursor:pointer;padding:0}
+    display:grid;place-items:center;box-shadow:var(--shadow-soft);cursor:pointer;padding:0;font-size:16px;line-height:1}
   .iconbtn:active{transform:scale(.94)}
   .iconbtn svg{width:18px;height:18px}
   .brand{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
   .brand .bub{font-size:17px;line-height:1}
+  .topbtns{display:flex;gap:6px}
   .iconbtn.spark{background:linear-gradient(135deg,#FFFDF7,#FBF0D8);border-color:#F2E6C8}
 
   /* ── pages ── */
@@ -60,20 +62,54 @@
 
   /* ── hero ── */
   .hero{position:relative;border-radius:26px;border:1px solid var(--line);overflow:hidden;
-    background:linear-gradient(170deg,#FFFDF9 0%,#FDF8EE 55%,#FBF4E7 100%);box-shadow:var(--shadow);padding:13px 11px 9px}
+    background:linear-gradient(170deg,#FFFDF9 0%,#FDF8EE 55%,#FBF4E7 100%);box-shadow:var(--shadow);padding:13px 11px 11px}
   .hero:before{content:"";position:absolute;right:-46px;top:-56px;width:150px;height:150px;border-radius:50%;
     background:radial-gradient(circle at 35% 35%,rgba(255,229,160,.42),rgba(255,229,160,0));pointer-events:none}
   .bubble{position:relative;margin:2px 3px 10px;background:#fff;border:1px solid #F3EADC;border-radius:16px 16px 16px 5px;
     padding:10px 13px;font-size:12.8px;line-height:1.52;font-weight:600;color:var(--ink-soft);
     box-shadow:0 3px 10px rgba(160,132,96,.07)}
   .bubble small{display:block;margin-top:5px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.1px}
-  .hero-art{position:relative;border-radius:20px;overflow:hidden;background:#FBF6EC;line-height:0}
-  .hero-art img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}
+
+  /* ── office map ── */
+  .map-wrap{position:relative;border-radius:20px;overflow:hidden;line-height:0;
+    background:#F7F1E7;border:1px solid #F1E7D8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+  .map-wrap img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none}
+  .pin{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:3px;
+    padding:4px 8px;border-radius:999px;border:1px solid #E8DED0;background:rgba(255,253,249,.95);
+    color:#5E544B;font-size:9.6px;font-weight:800;letter-spacing:-.25px;white-space:nowrap;line-height:1.15;
+    box-shadow:0 2px 7px rgba(120,95,70,.16);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    min-height:22px;z-index:2;transition:transform .12s ease,background .15s ease}
+  .pin .pe{font-size:10px;line-height:1}
+  .pin:active{transform:translate(-50%,-50%) scale(.94)}
+  .pin.on{background:var(--brown);border-color:var(--brown-dark);color:#fff;
+    box-shadow:0 4px 12px rgba(75,51,35,.32);transform:translate(-50%,-50%) scale(1.06)}
+  .map-hint{margin:8px 2px 0;text-align:center;font-size:10.2px;font-weight:700;color:#A2937F;letter-spacing:-.2px}
+
+  /* ── character detail (right under the map) ── */
+  .detail-panel{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:12px 13px 11px;box-shadow:var(--shadow-soft);animation:fade .2s ease}
+  .dp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .dp-name{display:flex;align-items:center;gap:9px;min-width:0}
+  .dp-emoji{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;font-size:16px;
+    background:#FBF3E4;border:1px solid #F2E6D4}
+  .dp-name b{display:block;font-size:13.4px;font-weight:800;letter-spacing:-.35px}
+  .dp-name em{display:block;font-style:normal;font-size:10.4px;font-weight:700;color:var(--muted)}
+  .dp-item{padding:8px 0;border-bottom:1px solid #F6EFE4}
+  .dp-item:last-of-type{border-bottom:0;padding-bottom:1px}
+  .dp-item b{display:block;font-size:11.7px;font-weight:800;letter-spacing:-.2px;margin-bottom:2px}
+  .dp-item span{display:block;font-size:10.9px;line-height:1.45;color:var(--muted);font-weight:600}
+  .dp-cta{display:flex;gap:6px;margin-top:10px}
+  .dp-btn{flex:1;border:1px solid #F2E5CE;border-radius:12px;padding:9px 6px;font-size:11px;font-weight:800;
+    background:#FBF3E4;color:#8A6A33;cursor:pointer;letter-spacing:-.2px}
+  .dp-btn.primary{background:linear-gradient(135deg,#9C7FD9,#7A5FBF);color:#fff;border:0;box-shadow:0 4px 12px rgba(122,95,191,.24)}
+  .dp-btn:active{transform:scale(.97)}
 
   /* ── status badges ── */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:12px;background:#fff;
     border:1px solid var(--line);border-radius:22px;padding:13px 4px;box-shadow:var(--shadow-soft)}
-  .stat{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;position:relative;min-width:0}
+  .stat{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;position:relative;min-width:0;
+    border:0;background:transparent;padding:2px 0 1px;font:inherit;color:inherit}
+  .stat:active{transform:scale(.96)}
   .stat + .stat:before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:1px;background:#F5EEE3}
   .stat .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}
   .stat .ic svg{width:17px;height:17px}
@@ -127,6 +163,7 @@
   /* ── generic panel ── */
   .panel{background:var(--card-warm);border:1px solid var(--line);border-radius:22px;padding:14px 14px 13px;
     box-shadow:var(--shadow-soft);margin-top:12px}
+  .panel:first-child{margin-top:2px}
   .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
   .panel-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.35px;display:flex;align-items:center;gap:6px}
   .panel-head h2 svg{width:15px;height:15px;opacity:.75}
@@ -172,7 +209,7 @@
   .del{border:0;background:transparent;color:#BFAF9F;font-size:13px;cursor:pointer;padding:1px 5px;line-height:1}
   .empty{font-size:11px;color:#AFA396;font-weight:600;padding:6px 0 2px}
 
-  /* regular */
+  /* regular + upcoming */
   .up{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #F6EFE4}
   .up:first-child{padding-top:0}
   .up:last-child{border-bottom:0;padding-bottom:0}
@@ -191,7 +228,7 @@
     border-radius:20px;padding:2px 7px;margin:3px 0 3px}
   .reg .tx span{display:block;font-size:11px;color:var(--muted);font-weight:600;line-height:1.45}
 
-  /* memo */
+  /* memo + links */
   .memo-box{width:100%;min-height:150px;resize:vertical;font-family:inherit;font-size:13px;line-height:1.6;
     color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:12px;outline:none;font-weight:600}
   .memo-box:focus{border-color:#D9CBF2;box-shadow:0 0 0 3px rgba(197,168,240,.16)}
@@ -199,53 +236,30 @@
     background:linear-gradient(135deg,#9C7FD9,#7A5FBF);border:0;border-radius:13px;padding:12px;
     box-shadow:0 5px 14px rgba(122,95,191,.28)}
   .save:active{transform:scale(.985)}
+  .linkbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line);
+    background:#fff;border-radius:16px;padding:12px;cursor:pointer;font-weight:800;font-size:12.8px;text-decoration:none}
+  .linkbtn:active{transform:scale(.985)}
+  .linkbtn .mi{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;font-size:15px;background:#F7F1E7}
+  .linkbtn .ar{margin-left:auto;color:#C4B7A8;font-size:13px}
+  .linkbtn + .linkbtn{margin-top:8px}
 
   /* footer */
   footer{margin:16px 2px 2px;text-align:center;font-size:10.2px;line-height:1.65;color:#AEA093;font-weight:600}
   footer b{color:#8F8275}
 
   /* ── tab bar ── */
-  .tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:40;
-    display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:end;
-    padding:7px 4px calc(9px + env(safe-area-inset-bottom));
-    background:rgba(255,253,249,.94);backdrop-filter:saturate(160%) blur(14px);
+  .tabbar{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:480px;z-index:40;
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
+    padding:6px 3px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(255,253,249,.96);backdrop-filter:saturate(160%) blur(14px);
     -webkit-backdrop-filter:saturate(160%) blur(14px);border-top:1px solid var(--line)}
-  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;cursor:pointer;
-    padding:5px 0 3px;color:#B3A79A;position:relative}
-  .tab svg{width:21px;height:21px;stroke-width:1.7}
-  .tab span{font-size:9.6px;font-weight:800;letter-spacing:-.2px}
-  .tab.on{color:#5D4F42}
-  .tab.on:after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:16px;height:2.5px;
-    border-radius:99px;background:#E9C86F}
-  .center-btn{position:relative;justify-self:center;width:58px;height:58px;border-radius:50%;border:3px solid #fff;
-    background:linear-gradient(150deg,#9CC6F0,#6BA3DC);cursor:pointer;display:grid;place-items:center;
-    box-shadow:0 7px 18px rgba(96,151,209,.38),0 0 0 1px #E7F0FA,inset 0 0 14px rgba(255,232,160,.75);
-    transform:translateY(-15px);padding:0}
-  .center-btn:active{transform:translateY(-15px) scale(.95)}
-  .center-btn svg{width:32px;height:32px}
-  .center-btn .lbl{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font-size:8.6px;font-weight:800;
-    color:#9C8F82;white-space:nowrap;letter-spacing:-.2px}
-
-  /* ── sheets ── */
-  .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(58,50,43,.34);opacity:0;pointer-events:none;
-    transition:opacity .26s ease}
-  .sheet-bg.on{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:50%;bottom:0;z-index:61;width:100%;max-width:480px;max-height:86vh;overflow-y:auto;
-    transform:translate(-50%,108%);visibility:hidden;transition:transform .32s cubic-bezier(.22,.85,.3,1),visibility .32s;
-    background:#FFFDF8;border-radius:26px 26px 0 0;padding:8px 16px calc(22px + env(safe-area-inset-bottom));
-    box-shadow:0 -10px 34px rgba(90,70,50,.16);-webkit-overflow-scrolling:touch}
-  .sheet.on{transform:translate(-50%,0);visibility:visible}
-  .handle{width:40px;height:4px;border-radius:99px;background:#E5DACC;margin:5px auto 13px}
-  .sheet h2{margin:0 0 3px;font-size:16px;font-weight:800;letter-spacing:-.4px}
-  .sheet .sub{margin:0 0 12px;font-size:11.3px;color:var(--muted);font-weight:600}
-
-  /* menu */
-  .menu-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-  .menu-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line);
-    background:#fff;border-radius:16px;padding:12px;cursor:pointer;font-weight:800;font-size:12.8px}
-  .menu-item:active{transform:scale(.985)}
-  .menu-item .mi{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;font-size:15px;background:#F7F1E7}
-  .menu-item .ar{margin-left:auto;color:#C4B7A8;font-size:13px}
+  .tab{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:6px 1px 4px;color:#B3A79A;cursor:pointer;border-radius:14px;min-width:0}
+  .tab .ic{font-size:17px;line-height:1;filter:grayscale(.25);opacity:.85}
+  .tab span{font-size:9.2px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;line-height:1.2}
+  .tab:active{transform:scale(.95)}
+  .tab.on{color:#5D4F42;background:#FBF3E4}
+  .tab.on .ic{filter:none;opacity:1}
 
   /* toast */
   .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,8px);
@@ -257,6 +271,8 @@
   @media (max-width:359px){
     .card p{font-size:9.9px}
     .stat b{font-size:10.2px}
+    .pin{font-size:8.8px;padding:3px 6px}
+    .tab span{font-size:8.6px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -267,55 +283,74 @@
 <div class="app">
 
   <header class="topbar">
-    <button class="iconbtn" onclick="openSheet('menu')" aria-label="메뉴 열기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M4 7h16M4 12h16M4 17h11"/>
-      </svg>
-    </button>
     <div class="brand"><span class="bub">🫧</span>미나님 비서실</div>
-    <button class="iconbtn spark" onclick="openSheet('brief')" aria-label="오늘 브리핑 요약">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#C9A24A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3.5l1.9 4.4 4.4 1.9-4.4 1.9L12 16.1l-1.9-4.4L5.7 9.8l4.4-1.9z"/>
-        <path d="M18.6 15.4l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>
-      </svg>
-    </button>
+    <div class="topbtns">
+      <button class="iconbtn" data-act="tab" data-tab="memo" aria-label="메모 열기" title="메모">📝</button>
+      <button class="iconbtn spark" data-act="tab" data-tab="brief" aria-label="오늘 브리핑 열기" title="오늘 브리핑">✨</button>
+    </div>
   </header>
 
-  <!-- ══════════ 홈 ══════════ -->
-  <section class="page on" id="page-home">
+  <!-- ══════════ 🏢 오피스 ══════════ -->
+  <section class="page on" id="page-office">
     <div class="hero">
       <div class="bubble">
         <span id="greeting">안녕, 미나 님! 오늘도 같이 차근차근 챙겨 볼까요?</span>
         <small id="heroMeta">2026-11-30 월 · 8→16℃ 맑음</small>
       </div>
-      <div class="hero-art">
-        <img id="heroArt" src="hero-office.webp" width="1000" height="1000"
-             alt="파란 캐릭터가 책상에서 일하는 아늑한 3D 사무실"
-             onerror="this.onerror=null;this.src='office-map.webp'" />
+
+      <div class="map-wrap" id="mapWrap">
+        <picture>
+          <source srcset="office-map.webp?v=12" type="image/webp" />
+          <img src="office-map.jpg?v=12" width="1000" height="1000"
+               alt="아홉 명이 함께 일하는 3D 오피스" draggable="false" />
+        </picture>
+
+        <button class="pin on" data-act="room" data-room="hq" style="left:25%;top:23%" aria-pressed="true">
+          <span class="pe">🫧</span>오월</button>
+        <button class="pin" data-act="room" data-room="meeting" style="left:52%;top:15%" aria-pressed="false">
+          <span class="pe">🎯</span>대표</button>
+        <button class="pin" data-act="room" data-room="lounge" style="left:77%;top:27%" aria-pressed="false">
+          <span class="pe">📋</span>서기</button>
+        <button class="pin" data-act="room" data-room="clinic" style="left:45%;top:41%" aria-pressed="false">
+          <span class="pe">🩺</span>소라</button>
+        <button class="pin" data-act="room" data-room="delivery" style="left:64%;top:42%" aria-pressed="false">
+          <span class="pe">📦</span>탱구</button>
+        <button class="pin" data-act="room" data-room="manager" style="left:79%;top:49%" aria-pressed="false">
+          <span class="pe">💼</span>매니저</button>
+        <button class="pin" data-act="room" data-room="events" style="left:31%;top:53%" aria-pressed="false">
+          <span class="pe">🎁</span>포치</button>
+        <button class="pin" data-act="room" data-room="finance" style="left:49%;top:60%" aria-pressed="false">
+          <span class="pe">📈</span>동이</button>
+        <button class="pin" data-act="room" data-room="schedule" style="left:70%;top:62%" aria-pressed="false">
+          <span class="pe">⏰</span>누누</button>
       </div>
+      <p class="map-hint">이름 배지를 누르면 아래에 그 아이의 오늘 업무가 떠요</p>
     </div>
 
+    <!-- 지도 바로 아래 캐릭터 상세 -->
+    <div class="detail-panel" id="detailPanel" aria-live="polite"></div>
+
     <div class="stats" id="stats">
-      <div class="stat">
-        <div class="ic mint"><svg viewBox="0 0 24 24" fill="none" stroke="#3E8E6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12.6l4.2 4.2L18.8 7.4"/></svg></div>
+      <button class="stat" data-act="tab" data-tab="brief" aria-label="정기 작업 보기">
+        <span class="ic mint"><svg viewBox="0 0 24 24" fill="none" stroke="#3E8E6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12.6l4.2 4.2L18.8 7.4"/></svg></span>
         <b>정상 가동</b><span id="statRegular">정기 3건</span>
-      </div>
-      <div class="stat">
-        <div class="ic lilac"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FBF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="15.4" rx="3"/><path d="M9 5V4h6v1"/><path d="M8.8 11.4l1.4 1.4 2.3-2.3"/><path d="M8.8 16.1h6.2"/></svg></div>
+      </button>
+      <button class="stat" data-act="tab" data-tab="meeting" aria-label="대기 안건 보기">
+        <span class="ic lilac"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FBF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="15.4" rx="3"/><path d="M9 5V4h6v1"/><path d="M8.8 11.4l1.4 1.4 2.3-2.3"/><path d="M8.8 16.1h6.2"/></svg></span>
         <b>할 일</b><span id="statTodo">대기 5건</span>
-      </div>
-      <div class="stat">
-        <div class="ic butter"><svg viewBox="0 0 24 24" fill="none" stroke="#A8822A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.4a5.6 5.6 0 0 1 11.2 0c0 4.2 1.6 5.6 1.6 5.6H4.8s1.6-1.4 1.6-5.6z"/><path d="M10.2 18.6a2 2 0 0 0 3.6 0"/></svg></div>
+      </button>
+      <button class="stat" data-act="tab" data-tab="brief" aria-label="오늘 브리핑 보기">
+        <span class="ic butter"><svg viewBox="0 0 24 24" fill="none" stroke="#A8822A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.4a5.6 5.6 0 0 1 11.2 0c0 4.2 1.6 5.6 1.6 5.6H4.8s1.6-1.4 1.6-5.6z"/><path d="M10.2 18.6a2 2 0 0 0 3.6 0"/></svg></span>
         <b>브리핑</b><span id="statBrief">11/30 최신</span>
-      </div>
-      <div class="stat">
-        <div class="ic peach"><svg viewBox="0 0 24 24" fill="none" stroke="#C0705A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.2v1.8M12 19v1.8M3.2 12H5M19 12h1.8M5.9 5.9l1.3 1.3M16.8 16.8l1.3 1.3M18.1 5.9l-1.3 1.3M7.2 16.8l-1.3 1.3"/></svg></div>
+      </button>
+      <button class="stat" data-act="weather" aria-label="오늘 날씨">
+        <span class="ic peach"><svg viewBox="0 0 24 24" fill="none" stroke="#C0705A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.2v1.8M12 19v1.8M3.2 12H5M19 12h1.8M5.9 5.9l1.3 1.3M16.8 16.8l1.3 1.3M18.1 5.9l-1.3 1.3M7.2 16.8l-1.3 1.3"/></svg></span>
         <b>날씨</b><span id="statWeather">맑음 16℃</span>
-      </div>
+      </button>
     </div>
 
     <div class="grid">
-      <!-- 업무 -->
+      <!-- 업무 요약 -->
       <div class="card mint">
         <h3>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="3"/><path d="M9 4.5V3.8h6v.7"/><path d="M8.6 10.4l1.3 1.3 2.4-2.4"/><path d="M8.8 15.4h6.4"/></svg>
@@ -336,7 +371,7 @@
           </svg>
         </div>
         <p id="workSummary">매니저 업무와 대기 안건을 한눈에 봐요.</p>
-        <button class="go" onclick="go('work')">업무 보기 <span class="ar">→</span></button>
+        <button class="go" data-act="tab" data-tab="work">작업실 가기 <span class="ar">→</span></button>
       </div>
 
       <!-- 집중 타이머 -->
@@ -347,12 +382,12 @@
         </h3>
         <div class="art" style="padding:2px 0 3px">
           <div class="timer-wrap">
-            <div class="ring" id="ring">
-              <div class="ring-in"><b id="timerText">25:00</b></div>
+            <div class="ring" data-ring>
+              <div class="ring-in"><b data-timer-text>25:00</b></div>
             </div>
             <div class="timer-ctl">
-              <button class="main" id="timerMain" onclick="toggleTimer()">집중 시작 ▶</button>
-              <button class="reset" onclick="resetTimer()" aria-label="초기화">↺</button>
+              <button class="main" data-act="timerToggle" data-timer-main>집중 시작 ▶</button>
+              <button class="reset" data-act="timerReset" aria-label="타이머 초기화">↺</button>
             </div>
           </div>
         </div>
@@ -379,7 +414,7 @@
           </svg>
         </div>
         <p id="memoPreview">아직 메모가 없어요. 떠오른 생각을 적어 두세요.</p>
-        <button class="go" onclick="openSheet('memo')">메모 열기 <span class="ar">→</span></button>
+        <button class="go" data-act="tab" data-tab="memo">메모 쓰기 <span class="ar">→</span></button>
       </div>
 
       <!-- AI 비서 -->
@@ -422,20 +457,19 @@
     </footer>
   </section>
 
-  <!-- ══════════ 업무 ══════════ -->
+  <!-- ══════════ ⚙️ 작업실 ══════════ -->
   <section class="page" id="page-work">
     <div class="panel" style="margin-top:2px">
       <div class="panel-head">
         <h2>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="3"/><path d="M9 4.5V3.8h6v.7"/><path d="M9 12.5h6M9 16h4"/></svg>
-          매니저 업무
+          💼 매니저 업무
         </h2>
         <span class="tag">이 기기에만 저장</span>
       </div>
       <div class="add-row">
-        <input type="text" id="mgrInput" placeholder="회사 할 일을 적어 주세요" maxlength="120"
-               onkeydown="if(event.key==='Enter'){event.preventDefault();addMgrTask()}" />
-        <button onclick="addMgrTask()">+ 추가</button>
+        <input type="text" id="mgrInput" placeholder="회사 할 일을 적어 주세요" maxlength="120" />
+        <button data-act="addTask">+ 추가</button>
       </div>
       <div id="mgrList"></div>
       <div class="empty" id="mgrEmpty">아직 등록된 업무가 없어요. 위 칸에 회사 할 일을 적어 보세요.</div>
@@ -444,12 +478,12 @@
     <div class="panel">
       <div class="panel-head">
         <h2>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.8V12l2.8 1.8"/></svg>
-          대기 안건
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.7"/></svg>
+          돌아가고 있는 일
         </h2>
-        <span class="tag warn" id="pendingTag">5건</span>
+        <span class="tag mint" id="regularTag">3건 가동</span>
       </div>
-      <div id="pendingList"></div>
+      <div id="regularListWork"></div>
     </div>
 
     <div class="panel">
@@ -467,37 +501,35 @@
     <footer>업무 내용은 이 브라우저에만 저장돼요 · 다른 기기와는 따로예요.</footer>
   </section>
 
-  <!-- ══════════ 정기 ══════════ -->
-  <section class="page" id="page-regular">
+  <!-- ══════════ 💬 회의실 ══════════ -->
+  <section class="page" id="page-meeting">
     <div class="panel" style="margin-top:2px">
       <div class="panel-head">
         <h2>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.7"/></svg>
-          다음 알림
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5h16"/><path d="M6 18.5v-5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M8.5 11.5V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3.5"/></svg>
+          오늘의 결정 · 대기 안건
         </h2>
-        <span class="tag" id="nextTag">예정</span>
+        <span class="tag warn" id="pendingTag">5건</span>
       </div>
-      <div id="upcomingList"></div>
+      <div id="pendingList"></div>
     </div>
 
     <div class="panel">
-      <div class="panel-head">
-        <h2>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v3M15.5 3.5v3"/></svg>
-          돌아가고 있는 정기 작업
-        </h2>
-        <span class="tag mint" id="regularTag">3건 가동</span>
-      </div>
-      <div id="regularList"></div>
+      <div class="panel-head"><h2>✅ 오늘의 체크</h2><span class="tag">내 기기에만 저장</span></div>
+      <div class="check"><input type="checkbox" id="ck1" data-act="saveChecks" /><label for="ck1">오늘 알림 확인했어요</label></div>
+      <div class="check"><input type="checkbox" id="ck2" data-act="saveChecks" /><label for="ck2">결정할 일 하나는 정했어요</label></div>
+      <div class="check"><input type="checkbox" id="ck3" data-act="saveChecks" /><label for="ck3">오월에게 물어볼 것 적어 뒀어요</label></div>
     </div>
+
     <div class="panel">
-      <div class="panel-head"><h2>📮 알림 방식</h2><span class="tag">참고</span></div>
-      <p class="note">정해진 시간이 되면 오월이 그때그때 알려 드려요. 조용히 있고 싶은 날은 말씀해 주시면 그날은 건너뛸게요.</p>
+      <div class="panel-head"><h2>🗒️ 정한 것 · 보류한 것</h2><span class="tag">서기</span></div>
+      <p class="note">여기서 정해진 건은 오월이 바로 다음 단계로 넘겨요. 보류한 건은 다시 물어보지 않고 모아 두었다가, 미나님이 꺼낼 때 같이 보여 드려요.</p>
     </div>
-    <footer>정기 작업은 오월이 등록해 둔 일정이에요.</footer>
+
+    <footer>안건은 매일 아침 브리핑에 맞춰 새로 정리돼요.</footer>
   </section>
 
-  <!-- ══════════ 브리핑 ══════════ -->
+  <!-- ══════════ 📅 브리핑 ══════════ -->
   <section class="page" id="page-brief">
     <div class="panel" style="margin-top:2px">
       <div class="panel-head">
@@ -514,88 +546,93 @@
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h2>✅ 오늘의 체크</h2><span class="tag">내 기기에만 저장</span></div>
-      <div class="check"><input type="checkbox" id="ck1" onchange="saveChecks()" /><label for="ck1">오늘 알림 확인했어요</label></div>
-      <div class="check"><input type="checkbox" id="ck2" onchange="saveChecks()" /><label for="ck2">결정할 일 하나는 정했어요</label></div>
-      <div class="check"><input type="checkbox" id="ck3" onchange="saveChecks()" /><label for="ck3">오월에게 물어볼 것 적어 뒀어요</label></div>
+      <div class="panel-head">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v3M15.5 3.5v3"/></svg>
+          정기 작업
+        </h2>
+        <span class="tag mint" id="regularTagBrief">3건 가동</span>
+      </div>
+      <div id="regularList"></div>
     </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>⏰ 다음 알림</h2><span class="tag" id="nextTag">예정</span></div>
+      <div id="upcomingList"></div>
+    </div>
+
     <footer>브리핑은 매일 아침 새로 고쳐서 올려요.</footer>
+  </section>
+
+  <!-- ══════════ 📝 메모 · 링크 ══════════ -->
+  <section class="page" id="page-memo">
+    <div class="panel" style="margin-top:2px">
+      <div class="panel-head"><h2>📝 오늘의 메모</h2><span class="tag">이 브라우저에만 저장</span></div>
+      <textarea class="memo-box" id="memoInput" placeholder="여기에 메모를 적어 두세요.&#10;(예: 이번 주에 정할 것, 사야 할 것, 물어볼 것)"></textarea>
+      <button class="save" data-act="saveMemo">저장하기</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>⏱ 집중 타이머</h2><span class="tag">25분</span></div>
+      <div class="timer-wrap">
+        <div class="ring" data-ring>
+          <div class="ring-in"><b data-timer-text>25:00</b></div>
+        </div>
+        <div class="timer-ctl" style="max-width:220px">
+          <button class="main" data-act="timerToggle" data-timer-main>집중 시작 ▶</button>
+          <button class="reset" data-act="timerReset" aria-label="타이머 초기화">↺</button>
+        </div>
+      </div>
+      <p class="note" style="text-align:center;margin-top:9px">한 번에 하나씩, 25분만 하고 잠깐 쉬어요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>🔗 바로가기</h2><span class="tag">새 창</span></div>
+      <a class="linkbtn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+        <span class="mi">💬</span>ChatGPT 열기 <span class="ar">→</span>
+      </a>
+      <a class="linkbtn" href="https://dlalsk37-gif.github.io/" target="_blank" rel="noopener noreferrer">
+        <span class="mi">🫧</span>비서실 주소 복사 대신 열기 <span class="ar">→</span>
+      </a>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>🫧 피클 안내</h2><span class="tag">참고</span></div>
+      <p class="note">메모는 서버로 보내지 않고 이 기기의 브라우저에만 저장돼요. 같은 주소를 다른 기기에서 열면 메모는 따로 저장돼요.</p>
+      <p class="note" style="margin-top:8px"><b>홈 화면에 추가</b><br />아이폰 사파리는 공유 → <b>홈 화면에 추가</b>, 안드로이드 크롬은 메뉴 → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요.</p>
+    </div>
+
+    <footer>이 페이지는 공개 주소예요 · 개인정보는 담지 않아요.</footer>
   </section>
 
 </div>
 
 <!-- ══════════ 탭바 ══════════ -->
 <nav class="tabbar" aria-label="주요 화면">
-  <button class="tab on" data-page="home" onclick="go('home')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.6l8 6.6V19a1.2 1.2 0 0 1-1.2 1.2h-3.9v-5.4H9.1v5.4H5.2A1.2 1.2 0 0 1 4 19z"/></svg>
-    <span>홈</span>
+  <button class="tab on" data-act="tab" data-tab="office" aria-current="page">
+    <span class="ic">🏢</span><span>오피스</span>
   </button>
-  <button class="tab" data-page="work" onclick="go('work')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="15.5" rx="3"/><path d="M9 5V4h6v1"/><path d="M8.8 11.4l1.3 1.3 2.3-2.3"/><path d="M8.8 16h6.2"/></svg>
-    <span>업무</span>
+  <button class="tab" data-act="tab" data-tab="work">
+    <span class="ic">⚙️</span><span>작업실</span>
   </button>
-  <button class="center-btn" onclick="openSheet('brief')" aria-label="오늘 브리핑">
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <ellipse cx="32" cy="35" rx="20" ry="17" fill="#FFE9A8" opacity=".55"/>
-      <path d="M32 15c10.6 0 17.5 6.9 17.5 16.5v5.4C49.5 45.2 42.6 51 32 51s-17.5-5.8-17.5-14.1v-5.4C14.5 21.9 21.4 15 32 15z" fill="#8FC0EC"/>
-      <ellipse cx="25.8" cy="35" rx="2.4" ry="2.9" fill="#2F3A46"/>
-      <ellipse cx="38.2" cy="35" rx="2.4" ry="2.9" fill="#2F3A46"/>
-      <path d="M28.6 42c1.4 1.7 2.9 2.5 4.4 2.5s3-.8 4.4-2.5" stroke="#2F3A46" stroke-width="1.8" stroke-linecap="round"/>
-      <ellipse cx="20.4" cy="40.4" rx="3.2" ry="2.1" fill="#F7A79E" opacity=".8"/>
-      <ellipse cx="43.6" cy="40.4" rx="3.2" ry="2.1" fill="#F7A79E" opacity=".8"/>
-    </svg>
-    <span class="lbl">오늘</span>
+  <button class="tab" data-act="tab" data-tab="meeting">
+    <span class="ic">💬</span><span>회의실</span>
   </button>
-  <button class="tab" data-page="regular" onclick="go('regular')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v3M15.5 3.5v3"/><path d="M8.6 14.4h3M8.6 17.4h6"/></svg>
-    <span>정기</span>
+  <button class="tab" data-act="tab" data-tab="brief">
+    <span class="ic">📅</span><span>브리핑</span>
   </button>
-  <button class="tab" data-page="brief" onclick="go('brief')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M12 19V5M19 19v-6"/><path d="M3 19.4h18"/></svg>
-    <span>브리핑</span>
+  <button class="tab" data-act="tab" data-tab="memo">
+    <span class="ic">📝</span><span>메모·링크</span>
   </button>
 </nav>
-
-<!-- ══════════ 시트 ══════════ -->
-<div class="sheet-bg" id="sheetBg" onclick="closeSheets()"></div>
-
-<div class="sheet" id="sheet-memo" role="dialog" aria-modal="true" aria-label="메모">
-  <div class="handle"></div>
-  <h2>📝 메모</h2>
-  <p class="sub">이 브라우저에만 저장돼요. 서버로 보내지 않아요.</p>
-  <textarea class="memo-box" id="memoInput" placeholder="여기에 메모를 적어 두세요.&#10;(예: 이번 주에 정할 것, 사야 할 것, 물어볼 것)"></textarea>
-  <button class="save" onclick="saveMemo()">저장하기</button>
-  <button class="go" style="margin-top:9px;width:100%;border:0;background:#F7F1E7;border-radius:13px;padding:11px;font-size:12px;font-weight:800;cursor:pointer" onclick="closeSheets()">닫기</button>
-</div>
-
-<div class="sheet" id="sheet-brief" role="dialog" aria-modal="true" aria-label="오늘 브리핑 요약">
-  <div class="handle"></div>
-  <h2>✨ 오늘 브리핑</h2>
-  <p class="sub" id="sheetBriefMeta">2026-11-30 월 · 맑음 8→16℃</p>
-  <p class="note" id="sheetBriefSummary" style="color:#6B6057;margin-bottom:10px"></p>
-  <div id="sheetBriefList"></div>
-  <button class="save" style="margin-top:12px" onclick="closeSheets();go('brief')">브리핑 전체 보기</button>
-</div>
-
-<div class="sheet" id="sheet-menu" role="dialog" aria-modal="true" aria-label="메뉴">
-  <div class="handle"></div>
-  <h2>🫧 미나님 비서실</h2>
-  <p class="sub">오월이 매일 아침 새로 정리해 두는 현황판이에요.</p>
-  <div class="menu-list">
-    <button class="menu-item" onclick="closeSheets();go('home')"><span class="mi">🏠</span>홈 <span class="ar">→</span></button>
-    <button class="menu-item" onclick="closeSheets();go('work')"><span class="mi">📋</span>업무 · 매니저 업무 <span class="ar">→</span></button>
-    <button class="menu-item" onclick="closeSheets();go('regular')"><span class="mi">⏰</span>정기 작업 <span class="ar">→</span></button>
-    <button class="menu-item" onclick="closeSheets();openSheet('brief')"><span class="mi">✨</span>오늘 브리핑 <span class="ar">→</span></button>
-    <button class="menu-item" onclick="closeSheets();openSheet('memo')"><span class="mi">📝</span>메모 <span class="ar">→</span></button>
-  </div>
-  <div class="divider"></div>
-  <p class="note"><b>홈 화면에 추가</b><br />아이폰 사파리는 공유 → <b>홈 화면에 추가</b>, 안드로이드 크롬은 메뉴 → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요.</p>
-  <p class="note" style="margin-top:8px">이 페이지는 공개 주소예요. 이름·연락처·주소·예약번호 같은 개인정보는 담지 않아요.</p>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* 오류 수집(진단용 · 화면에는 아무 영향 없음) */
+window.__errs = [];
+window.addEventListener('error', function(e){ window.__errs.push(String(e.message || e.type)); });
+
 /* ════════════════════════════════════════════════════════════
    BRIEFING_DATA — 매일 아침 이 블록만 고치면 돼요.
    date / weather / greeting / summary / pending / regular
@@ -651,53 +688,172 @@ var BRIEFING_DATA = {
 };
 
 /* ════════════════════════════════════════════════════════════
-   아래는 화면 로직이에요. 보통은 건드리지 않아도 돼요.
+   ROOMS — 오피스 맵 9명 아이들의 자리와 오늘 하는 일
    ════════════════════════════════════════════════════════════ */
+var ROOMS = {
+  hq: {
+    name: "오월", emoji: "🫧", role: "총괄 비서 · 지휘실", status: "정상 가동", tag: "mint",
+    items: [
+      ["오늘 챙기는 일", "평일 모닝콜, 주 2회 경품 응모, 월 1회 재테크 점검 3건이 돌아가고 있어요."],
+      ["기다리는 일", "진료 후 회신·결제 안내와 취소 환불 확인을 챙기고 있어요."]
+    ],
+    acts: [
+      { label: "📅 오늘 브리핑", tab: "brief" },
+      { label: "📝 메모 쓰기", tab: "memo", primary: true }
+    ]
+  },
+  meeting: {
+    name: "대표", emoji: "🎯", role: "결정 회의 · 대회의실", status: "확인 대기", tag: "warn",
+    items: [
+      ["오늘 정할 것", "진료 후 회신 확인과 리뷰 재개 계정 — 정해지면 오월이 바로 진행해요."],
+      ["모아 둔 안건", "결정이 필요한 5건을 회의실에 모아 두었어요."]
+    ],
+    acts: [
+      { label: "💬 대기 안건 열기", tab: "meeting", primary: true }
+    ]
+  },
+  lounge: {
+    name: "서기", emoji: "📋", role: "기록 · 정리 · 라운지", status: "대기 중", tag: "",
+    items: [
+      ["회의 기록", "정한 것과 보류한 것을 한 줄씩 남겨 두고, 다음 날 브리핑에 넘겨요."],
+      ["아이디어 받는 중", "이 현황판에 넣고 싶은 칸이 있으면 말해 주세요. 바로 붙여 드릴게요."]
+    ],
+    acts: [
+      { label: "🗒️ 기록 보기", tab: "meeting" }
+    ]
+  },
+  clinic: {
+    name: "소라", emoji: "🩺", role: "진료 · 건강", status: "회신 대기", tag: "warn",
+    items: [
+      ["진료 진행", "화상 진료는 마쳤고, 메신저로 보낸 처방·배송 요청 답장을 기다리는 중이에요."],
+      ["다음 일정", "가족 일정과 합배송은 순서대로 맞춰 진행해요."]
+    ],
+    acts: [
+      { label: "📅 브리핑에서 보기", tab: "brief" }
+    ]
+  },
+  delivery: {
+    name: "탱구", emoji: "📦", role: "수령 · 배송", status: "수령지 확정", tag: "mint",
+    items: [
+      ["수령 계획", "여행 가는 날 수령할 곳으로 정해졌어요."],
+      ["자동 감시", "수령지가 정해져서 자동 감시는 멈춰 두었어요."]
+    ],
+    acts: [
+      { label: "📅 브리핑에서 보기", tab: "brief" }
+    ]
+  },
+  manager: {
+    name: "매니저", emoji: "💼", role: "회사 업무 · 매니저 자리", status: "대기 중", tag: "",
+    items: [
+      ["회사 할 일 관리", "작업실에서 오늘 할 일을 추가하고 완료 체크할 수 있어요."],
+      ["보안 안내", "이 기기 브라우저에만 저장돼서 회사 내용이 밖으로 나가지 않아요."]
+    ],
+    acts: [
+      { label: "💼 매니저 업무 열기", tab: "work", primary: true }
+    ]
+  },
+  events: {
+    name: "포치", emoji: "🎁", role: "경품 · 리뷰", status: "주 2회 가동", tag: "mint",
+    items: [
+      ["정기 응모", "후기·회원가입이 필요 없는 것만 골라 자동으로 응모하고 있어요."],
+      ["리뷰 작업", "잠시 멈춰 두었어요. 다시 시작할 계정만 알려 주시면 이어서 할게요."]
+    ],
+    acts: [
+      { label: "⚙️ 작업실에서 보기", tab: "work" }
+    ]
+  },
+  finance: {
+    name: "동이", emoji: "📈", role: "재테크 · 정산", status: "정기 점검", tag: "mint",
+    items: [
+      ["연금 운용 점검", "매달 한 번 수익률을 보고, 바꿀 만한 시점이면 먼저 말씀드려요."],
+      ["환불·정산", "진행 중인 건은 처리 단계까지 확인해서 알려 드려요."]
+    ],
+    acts: [
+      { label: "📅 브리핑에서 보기", tab: "brief" }
+    ]
+  },
+  schedule: {
+    name: "누누", emoji: "⏰", role: "알림 · 일정", status: "가동 중", tag: "mint",
+    items: [
+      ["평일 모닝콜", "평일 아침 정해진 시간에 전화로 깨워 드려요."],
+      ["정기·한 번짜리 알림", "미리 챙겨야 하는 일은 당일 전에 한 번 더 알려 드려요."]
+    ],
+    acts: [
+      { label: "📅 브리핑에서 보기", tab: "brief" }
+    ]
+  }
+};
+
 var D = BRIEFING_DATA;
+var SELECTED = "hq";
+
 function esc(s){
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
 /* ── 화면 전환 ── */
 function go(name){
-  var pages = document.querySelectorAll('.page');
-  for (var i = 0; i < pages.length; i++) pages[i].classList.remove('on');
-  var target = document.getElementById('page-' + name);
-  if (target) target.classList.add('on');
-  var tabs = document.querySelectorAll('.tab');
-  for (var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('on', tabs[j].getAttribute('data-page') === name);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove("on");
+  var target = document.getElementById("page-" + name);
+  if (!target) return;
+  target.classList.add("on");
+  var tabs = document.querySelectorAll(".tab");
+  for (var j = 0; j < tabs.length; j++){
+    var on = tabs[j].getAttribute("data-tab") === name;
+    tabs[j].classList.toggle("on", on);
+    if (on) tabs[j].setAttribute("aria-current", "page");
+    else tabs[j].removeAttribute("aria-current");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ── 시트 ── */
-function openSheet(name){
-  closeSheets();
-  var bg = document.getElementById('sheetBg');
-  var sh = document.getElementById('sheet-' + name);
-  if (!sh) return;
-  bg.classList.add('on');
-  sh.classList.add('on');
-  if (name === 'memo') setTimeout(function(){ document.getElementById('memoInput').focus(); }, 320);
-  if (name === 'brief') renderBrief();
+/* ── 캐릭터 상세 ── */
+function renderRoom(id){
+  var r = ROOMS[id] || ROOMS.hq;
+  var html = '<div class="dp-head">'
+    + '<div class="dp-name"><span class="dp-emoji">' + r.emoji + '</span>'
+    + '<div><b>' + r.emoji + " " + esc(r.name) + '</b><em>' + esc(r.role) + '</em></div></div>'
+    + '<span class="tag ' + (r.tag || "") + '">' + esc(r.status) + '</span></div>';
+  for (var i = 0; i < r.items.length; i++){
+    html += '<div class="dp-item"><b>' + r.items[i][0] + '</b><span>' + r.items[i][1] + '</span></div>';
+  }
+  if (r.acts && r.acts.length){
+    html += '<div class="dp-cta">';
+    for (var k = 0; k < r.acts.length; k++){
+      var a = r.acts[k];
+      html += '<button class="dp-btn' + (a.primary ? " primary" : "") + '" data-act="tab" data-tab="'
+            + a.tab + '">' + a.label + '</button>';
+    }
+    html += '</div>';
+  }
+  document.getElementById("detailPanel").innerHTML = html;
 }
-function closeSheets(){
-  document.getElementById('sheetBg').classList.remove('on');
-  var sheets = document.querySelectorAll('.sheet');
-  for (var i = 0; i < sheets.length; i++) sheets[i].classList.remove('on');
+
+function selectRoom(id, el){
+  SELECTED = id;
+  var pins = document.querySelectorAll(".pin");
+  for (var i = 0; i < pins.length; i++){
+    var on = pins[i] === el;
+    pins[i].classList.toggle("on", on);
+    pins[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  renderRoom(id);
 }
 
 /* ── 토스트 ── */
 var toastTimer = null;
 function toast(msg){
-  var t = document.getElementById('toast');
+  var t = document.getElementById("toast");
+  if (!t) return;
   t.textContent = msg;
-  t.classList.add('on');
+  t.classList.add("on");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove('on'); t.textContent = ''; }, 1900);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); t.textContent = ""; }, 1900);
 }
 
 /* ── 데이터 그리기 ── */
-function tagClass(t){ return t === 'now' ? 'now' : (t === 'week' ? 'week' : 'wait'); }
+function tagClass(t){ return t === "now" ? "now" : (t === "week" ? "week" : "wait"); }
 
 function pendingRow(item, idx){
   return '<div class="row">'
@@ -707,69 +863,74 @@ function pendingRow(item, idx){
     + '</div>';
 }
 
-function renderBriefList(el){
-  var html = '';
+function pendingHtml(){
+  var html = "";
   for (var i = 0; i < D.pending.length; i++) html += pendingRow(D.pending[i], i);
-  el.innerHTML = html;
+  return html;
+}
+
+function regularHtml(){
+  var html = "";
+  for (var i = 0; i < D.regular.length; i++){
+    var r = D.regular[i];
+    html += '<div class="reg"><div class="ico">' + r.icon + '</div>'
+      + '<div class="tx"><b>' + esc(r.title) + '</b><em>' + esc(r.when) + '</em><span>' + esc(r.note) + '</span></div></div>';
+  }
+  return html;
+}
+
+function upcomingHtml(){
+  var html = "";
+  for (var u = 0; u < D.upcoming.length; u++){
+    html += '<div class="up"><span class="when">' + esc(D.upcoming[u].when) + '</span>'
+      + '<span class="what">' + esc(D.upcoming[u].what) + '</span></div>';
+  }
+  return html;
+}
+
+function setText(id, val){
+  var el = document.getElementById(id);
+  if (el) el.textContent = val;
 }
 
 function renderAll(){
-  // 히어로
-  document.getElementById('greeting').textContent = D.greeting;
-  document.getElementById('heroMeta').textContent = D.dateLabel + ' · ' + D.weather.range;
+  setText("greeting", D.greeting);
+  setText("heroMeta", D.dateLabel + " · " + D.weather.range);
 
-  // 배지
-  document.getElementById('statRegular').textContent = '정기 ' + D.regular.length + '건';
-  document.getElementById('statTodo').textContent = '대기 ' + D.pending.length + '건';
-  document.getElementById('statBrief').textContent = D.shortDate + ' 최신';
-  document.getElementById('statWeather').textContent = D.weather.now;
+  setText("statRegular", "정기 " + D.regular.length + "건");
+  setText("statTodo", "대기 " + D.pending.length + "건");
+  setText("statBrief", D.shortDate + " 최신");
+  setText("statWeather", D.weather.now);
 
-  // 오늘의 한 줄
-  document.getElementById('todayTag').textContent = D.shortDate;
-  document.getElementById('todayLine').textContent = D.todayLine;
+  setText("todayTag", D.shortDate);
+  setText("todayLine", D.todayLine);
 
-  // 브리핑 탭
-  document.getElementById('briefTag').textContent = D.shortDate + ' 최신';
-  document.getElementById('briefMeta').textContent = D.dateLabel + ' · ' + D.weather.range;
-  document.getElementById('briefSummary').textContent = D.summary;
-  renderBriefList(document.getElementById('briefList'));
-  document.getElementById('pendingTag').textContent = D.pending.length + '건';
-  renderBriefList(document.getElementById('pendingList'));
+  setText("briefTag", D.shortDate + " 최신");
+  setText("briefMeta", D.dateLabel + " · " + D.weather.range);
+  setText("briefSummary", D.summary);
 
-  // 브리핑 시트
-  document.getElementById('sheetBriefMeta').textContent = D.dateLabel + ' · ' + D.weather.range;
-  document.getElementById('sheetBriefSummary').textContent = D.summary;
+  var briefList = document.getElementById("briefList");
+  if (briefList) briefList.innerHTML = pendingHtml();
+  var pendingList = document.getElementById("pendingList");
+  if (pendingList) pendingList.innerHTML = pendingHtml();
+  setText("pendingTag", D.pending.length + "건");
 
-  // 정기
-  var regHtml = '';
-  for (var i = 0; i < D.regular.length; i++){
-    var r = D.regular[i];
-    regHtml += '<div class="reg">'
-      + '<div class="ico">' + r.icon + '</div>'
-      + '<div class="tx"><b>' + esc(r.title) + '</b><em>' + esc(r.when) + '</em><span>' + esc(r.note) + '</span></div>'
-      + '</div>';
-  }
-  document.getElementById('regularList').innerHTML = regHtml;
-  document.getElementById('regularTag').textContent = D.regular.length + '건 가동';
+  var regHtml = regularHtml();
+  var rl = document.getElementById("regularList");
+  if (rl) rl.innerHTML = regHtml;
+  var rlw = document.getElementById("regularListWork");
+  if (rlw) rlw.innerHTML = regHtml;
+  setText("regularTag", D.regular.length + "건 가동");
+  setText("regularTagBrief", D.regular.length + "건 가동");
 
-  // 다음 알림
-  var upHtml = '';
-  for (var u = 0; u < D.upcoming.length; u++){
-    upHtml += '<div class="up"><span class="when">' + esc(D.upcoming[u].when) + '</span>'
-            + '<span class="what">' + esc(D.upcoming[u].what) + '</span></div>';
-  }
-  document.getElementById('upcomingList').innerHTML = upHtml;
+  var ul = document.getElementById("upcomingList");
+  if (ul) ul.innerHTML = upcomingHtml();
 
-  // 오늘의 한 줄 링크용
   renderMgrTasks();
+  updateMemoPreview();
 }
 
-function renderBrief(){
-  renderBriefList(document.getElementById('sheetBriefList'));
-  document.getElementById('sheetBriefSummary').textContent = D.summary;
-}
-
-/* ── 집중 타이머 ── */
+/* ── 집중 타이머 (오피스 카드 + 메모 탭 공용) ── */
 var TIMER_TOTAL = 25 * 60;
 var timerLeft = TIMER_TOTAL;
 var timerRunning = false;
@@ -777,21 +938,20 @@ var timerId = null;
 
 function fmtTime(s){
   var m = Math.floor(s / 60), sec = s % 60;
-  return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+  return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
 }
 
 function paintTimer(){
-  document.getElementById('timerText').textContent = fmtTime(timerLeft);
-  var deg = (1 - timerLeft / TIMER_TOTAL) * 360;
-  document.getElementById('ring').style.setProperty('--deg', deg.toFixed(1) + 'deg');
-  var btn = document.getElementById('timerMain');
-  if (timerLeft === 0){
-    btn.textContent = '다시 시작 ▶';
-  } else if (timerRunning){
-    btn.textContent = '일시정지 ⏸';
-  } else {
-    btn.textContent = '집중 시작 ▶';
-  }
+  var texts = document.querySelectorAll("[data-timer-text]");
+  for (var i = 0; i < texts.length; i++) texts[i].textContent = fmtTime(timerLeft);
+
+  var deg = ((1 - timerLeft / TIMER_TOTAL) * 360).toFixed(1) + "deg";
+  var rings = document.querySelectorAll("[data-ring]");
+  for (var j = 0; j < rings.length; j++) rings[j].style.setProperty("--deg", deg);
+
+  var label = timerLeft === 0 ? "다시 시작 ▶" : (timerRunning ? "일시정지 ⏸" : "집중 시작 ▶");
+  var btns = document.querySelectorAll("[data-timer-main]");
+  for (var k = 0; k < btns.length; k++) btns[k].textContent = label;
 }
 
 function toggleTimer(){
@@ -809,7 +969,7 @@ function toggleTimer(){
         timerRunning = false;
         clearInterval(timerId);
         timerId = null;
-        toast('25분 집중 완료! 잠깐 쉬어 가요 🎉');
+        toast("25분 집중 완료! 잠깐 쉬어 가요 🎉");
       }
       paintTimer();
     }, 1000);
@@ -827,81 +987,89 @@ function resetTimer(){
 
 /* ── 메모 (office_memo 유지) ── */
 function updateMemoPreview(){
-  var raw = '';
-  try { raw = localStorage.getItem('office_memo') || ''; } catch (e) {}
-  var line = raw.split('\n').filter(function(l){ return l.trim(); })[0] || '';
-  var el = document.getElementById('memoPreview');
+  var raw = "";
+  try { raw = localStorage.getItem("office_memo") || ""; } catch (e) {}
+  var line = raw.split("\n").filter(function(l){ return l.trim(); })[0] || "";
+  var el = document.getElementById("memoPreview");
+  if (!el) return;
   if (!line){
-    el.textContent = '아직 메모가 없어요. 떠오른 생각을 적어 두세요.';
-    el.style.color = '';
+    el.textContent = "아직 메모가 없어요. 떠오른 생각을 적어 두세요.";
+    el.style.color = "";
   } else {
-    el.textContent = line.length > 42 ? line.slice(0, 42) + '…' : line;
-    el.style.color = '#6E5B8C';
+    el.textContent = line.length > 42 ? line.slice(0, 42) + "…" : line;
+    el.style.color = "#6E5B8C";
   }
 }
 
 function saveMemo(){
-  var val = document.getElementById('memoInput').value;
-  try { localStorage.setItem('office_memo', val); } catch (e) {}
+  var box = document.getElementById("memoInput");
+  if (!box) return;
+  try { localStorage.setItem("office_memo", box.value); } catch (e) {}
   updateMemoPreview();
-  toast('메모를 저장했어요 ✓');
-  setTimeout(closeSheets, 550);
+  toast("메모를 저장했어요 ✓");
 }
 
 /* ── 오늘의 체크 (office_checks 유지: [bool,bool,bool]) ── */
 function saveChecks(){
   var state = [];
-  for (var i = 1; i <= 3; i++) state.push(!!document.getElementById('ck' + i).checked);
-  try { localStorage.setItem('office_checks', JSON.stringify(state)); } catch (e) {}
+  for (var i = 1; i <= 3; i++){
+    var c = document.getElementById("ck" + i);
+    state.push(!!(c && c.checked));
+  }
+  try { localStorage.setItem("office_checks", JSON.stringify(state)); } catch (e) {}
+  toast("체크 저장했어요 ✓");
 }
 
 /* ── 매니저 업무 (office_mgr_tasks 유지: [{text,done}]) ── */
 function loadMgrTasks(){
-  try { return JSON.parse(localStorage.getItem('office_mgr_tasks') || '[]'); } catch (e) { return []; }
+  try { return JSON.parse(localStorage.getItem("office_mgr_tasks") || "[]"); } catch (e) { return []; }
 }
 function saveMgrTasks(list){
-  try { localStorage.setItem('office_mgr_tasks', JSON.stringify(list)); } catch (e) {}
+  try { localStorage.setItem("office_mgr_tasks", JSON.stringify(list)); } catch (e) {}
 }
 
 function renderMgrTasks(){
   var list = loadMgrTasks();
-  var box = document.getElementById('mgrList');
-  var empty = document.getElementById('mgrEmpty');
-  if (!list.length){
-    box.innerHTML = '';
-    empty.style.display = 'block';
-  } else {
-    empty.style.display = 'none';
-    var html = '';
-    for (var i = 0; i < list.length; i++){
-      var t = list[i] || {};
-      html += '<div class="check">'
-        + '<input type="checkbox" id="mgr_' + i + '"' + (t.done ? ' checked' : '') + ' onchange="toggleMgrTask(' + i + ')" />'
-        + '<label for="mgr_' + i + '">' + esc(t.text || '') + '</label>'
-        + '<button class="del" onclick="delMgrTask(' + i + ')" aria-label="삭제">✕</button>'
-        + '</div>';
+  var box = document.getElementById("mgrList");
+  var empty = document.getElementById("mgrEmpty");
+  if (box && empty){
+    if (!list.length){
+      box.innerHTML = "";
+      empty.style.display = "block";
+    } else {
+      empty.style.display = "none";
+      var html = "";
+      for (var i = 0; i < list.length; i++){
+        var t = list[i] || {};
+        html += '<div class="check">'
+          + '<input type="checkbox" id="mgr_' + i + '"' + (t.done ? " checked" : "")
+          + ' data-act="toggleTask" data-idx="' + i + '" />'
+          + '<label for="mgr_' + i + '">' + esc(t.text || "") + '</label>'
+          + '<button class="del" data-act="delTask" data-idx="' + i + '" aria-label="삭제">✕</button>'
+          + '</div>';
+      }
+      box.innerHTML = html;
     }
-    box.innerHTML = html;
   }
 
-  // 홈 카드 요약
-  var list2 = loadMgrTasks();
   var open = 0;
-  for (var k = 0; k < list2.length; k++) if (!list2[k].done) open++;
-  var summary = '대기 안건 ' + D.pending.length + '건';
-  summary += open ? ' · 매니저 업무 ' + open + '건' : ' · 매니저 업무 없음';
-  document.getElementById('workSummary').textContent = summary;
+  for (var k = 0; k < list.length; k++) if (!list[k].done) open++;
+  var summary = "대기 안건 " + D.pending.length + "건";
+  summary += open ? " · 매니저 업무 " + open + "건" : " · 매니저 업무 없음";
+  setText("workSummary", summary);
 }
 
 function addMgrTask(){
-  var inp = document.getElementById('mgrInput');
-  var val = (inp.value || '').trim();
-  if (!val) return;
+  var inp = document.getElementById("mgrInput");
+  if (!inp) return;
+  var val = (inp.value || "").trim();
+  if (!val){ toast("할 일을 먼저 적어 주세요"); inp.focus(); return; }
   var list = loadMgrTasks();
   list.unshift({ text: val, done: false });
   saveMgrTasks(list);
-  inp.value = '';
+  inp.value = "";
   renderMgrTasks();
+  toast("매니저 업무에 추가했어요 ✓");
 }
 function toggleMgrTask(idx){
   var list = loadMgrTasks();
@@ -914,19 +1082,69 @@ function delMgrTask(idx){
   list.splice(idx, 1);
   saveMgrTasks(list);
   renderMgrTasks();
+  toast("삭제했어요");
 }
+
+/* ── 클릭 한 곳에서 처리 (동적 버튼도 모두 동작) ── */
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!el) return;
+  var act = el.getAttribute("data-act");
+
+  if (act === "tab"){
+    go(el.getAttribute("data-tab"));
+    return;
+  }
+  if (act === "room"){
+    selectRoom(el.getAttribute("data-room"), el);
+    return;
+  }
+  if (act === "weather"){
+    toast("오늘 날씨 · " + D.weather.range);
+    return;
+  }
+  if (act === "timerToggle"){ toggleTimer(); return; }
+  if (act === "timerReset"){ resetTimer(); toast("타이머를 초기화했어요"); return; }
+  if (act === "saveMemo"){ saveMemo(); return; }
+  if (act === "addTask"){ addMgrTask(); return; }
+  if (act === "delTask"){ delMgrTask(Number(el.getAttribute("data-idx"))); return; }
+  /* 체크박스(toggleTask·saveChecks)는 아래 change 처리에서 한 번만 다뤄요 */
+}, false);
+
+/* 체크박스는 change 로도 처리 (라벨 탭 포함) */
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if (!el || !el.getAttribute) return;
+  if (el.getAttribute("data-act") === "toggleTask"){
+    toggleMgrTask(Number(el.getAttribute("data-idx")));
+  }
+  if (el.getAttribute("data-act") === "saveChecks"){
+    saveChecks();
+  }
+}, false);
+
+/* 엔터로 매니저 업무 추가 */
+document.addEventListener("keydown", function(e){
+  var el = e.target;
+  if (!el || el.id !== "mgrInput") return;
+  if (e.key === "Enter"){ e.preventDefault(); addMgrTask(); }
+}, false);
 
 /* ── 시작 ── */
 (function init(){
   renderAll();
+  renderRoom("hq");
   paintTimer();
-  updateMemoPreview();
   try {
-    document.getElementById('memoInput').value = localStorage.getItem('office_memo') || '';
-    var c = JSON.parse(localStorage.getItem('office_checks') || '[]');
-    for (var i = 1; i <= 3; i++) if (c[i - 1]) document.getElementById('ck' + i).checked = true;
+    var memoBox = document.getElementById("memoInput");
+    if (memoBox) memoBox.value = localStorage.getItem("office_memo") || "";
+    var c = JSON.parse(localStorage.getItem("office_checks") || "[]");
+    for (var i = 1; i <= 3; i++){
+      var box = document.getElementById("ck" + i);
+      if (box && c[i - 1]) box.checked = true;
+    }
   } catch (e) {}
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheets(); });
+  window.__ready = true;
 })();
 </script>
 </body>
