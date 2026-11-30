@@ -76,6 +76,7 @@
   .stat{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;position:relative;min-width:0}
   .stat + .stat:before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:1px;background:#F5EEE3}
   .stat .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}
+  .stat .ic svg{width:17px;height:17px}
   .stat .ic.mint{background:#E4F4EB}
   .stat .ic.lilac{background:#EDE6FA}
   .stat .ic.butter{background:#FBEEC8}
@@ -91,7 +92,7 @@
   .card h3 svg{width:14px;height:14px;flex:0 0 14px}
   .card .art{flex:1;display:grid;place-items:center;padding:4px 0 6px;min-height:52px}
   .card .art svg{width:100%;height:auto;max-height:86px}
-  .card p{margin:0 0 9px;font-size:10.4px;line-height:1.42;color:#7E7268;font-weight:600;min-height:29px}
+  .card p{margin:0 0 9px;font-size:10.9px;line-height:1.44;color:#7E7268;font-weight:600;min-height:30px}
   .card .go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;
     font-size:11px;font-weight:800;letter-spacing:-.2px;border:0;border-radius:11px;padding:8px 6px;cursor:pointer;
     text-decoration:none;transition:transform .12s ease}
@@ -200,7 +201,7 @@
   /* ── tab bar ── */
   .tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:40;
     display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:end;
-    padding:7px 4px calc(6px + env(safe-area-inset-bottom));
+    padding:7px 4px calc(9px + env(safe-area-inset-bottom));
     background:rgba(255,253,249,.94);backdrop-filter:saturate(160%) blur(14px);
     -webkit-backdrop-filter:saturate(160%) blur(14px);border-top:1px solid var(--line)}
   .tab{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;cursor:pointer;
@@ -224,10 +225,10 @@
     transition:opacity .26s ease}
   .sheet-bg.on{opacity:1;pointer-events:auto}
   .sheet{position:fixed;left:50%;bottom:0;z-index:61;width:100%;max-width:480px;max-height:86vh;overflow-y:auto;
-    transform:translate(-50%,108%);transition:transform .32s cubic-bezier(.22,.85,.3,1);
+    transform:translate(-50%,108%);visibility:hidden;transition:transform .32s cubic-bezier(.22,.85,.3,1),visibility .32s;
     background:#FFFDF8;border-radius:26px 26px 0 0;padding:8px 16px calc(22px + env(safe-area-inset-bottom));
     box-shadow:0 -10px 34px rgba(90,70,50,.16);-webkit-overflow-scrolling:touch}
-  .sheet.on{transform:translate(-50%,0)}
+  .sheet.on{transform:translate(-50%,0);visibility:visible}
   .handle{width:40px;height:4px;border-radius:99px;background:#E5DACC;margin:5px auto 13px}
   .sheet h2{margin:0 0 3px;font-size:16px;font-weight:800;letter-spacing:-.4px}
   .sheet .sub{margin:0 0 12px;font-size:11.3px;color:var(--muted);font-weight:600}
@@ -290,19 +291,19 @@
 
     <div class="stats" id="stats">
       <div class="stat">
-        <div class="ic mint">✓</div>
+        <div class="ic mint"><svg viewBox="0 0 24 24" fill="none" stroke="#3E8E6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12.6l4.2 4.2L18.8 7.4"/></svg></div>
         <b>정상 가동</b><span id="statRegular">정기 3건</span>
       </div>
       <div class="stat">
-        <div class="ic lilac">📋</div>
+        <div class="ic lilac"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FBF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="15.4" rx="3"/><path d="M9 5V4h6v1"/><path d="M8.8 11.4l1.4 1.4 2.3-2.3"/><path d="M8.8 16.1h6.2"/></svg></div>
         <b>할 일</b><span id="statTodo">대기 5건</span>
       </div>
       <div class="stat">
-        <div class="ic butter">🔔</div>
+        <div class="ic butter"><svg viewBox="0 0 24 24" fill="none" stroke="#A8822A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 10.4a5.6 5.6 0 0 1 11.2 0c0 4.2 1.6 5.6 1.6 5.6H4.8s1.6-1.4 1.6-5.6z"/><path d="M10.2 18.6a2 2 0 0 0 3.6 0"/></svg></div>
         <b>브리핑</b><span id="statBrief">11/30 최신</span>
       </div>
       <div class="stat">
-        <div class="ic peach">☀️</div>
+        <div class="ic peach"><svg viewBox="0 0 24 24" fill="none" stroke="#C0705A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3.2v1.8M12 19v1.8M3.2 12H5M19 12h1.8M5.9 5.9l1.3 1.3M16.8 16.8l1.3 1.3M18.1 5.9l-1.3 1.3M7.2 16.8l-1.3 1.3"/></svg></div>
         <b>날씨</b><span id="statWeather">맑음 16℃</span>
       </div>
     </div>
@@ -526,7 +527,7 @@
       <ellipse cx="20.4" cy="40.4" rx="3.2" ry="2.1" fill="#F7A79E" opacity=".8"/>
       <ellipse cx="43.6" cy="40.4" rx="3.2" ry="2.1" fill="#F7A79E" opacity=".8"/>
     </svg>
-    <span class="lbl">브리핑</span>
+    <span class="lbl">오늘</span>
   </button>
   <button class="tab" data-page="regular" onclick="go('regular')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v3M15.5 3.5v3"/><path d="M8.6 14.4h3M8.6 17.4h6"/></svg>
