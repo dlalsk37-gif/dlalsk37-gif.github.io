@@ -74,15 +74,15 @@
   .map-wrap{position:relative;border-radius:20px;overflow:hidden;line-height:0;
     background:#F7F1E7;border:1px solid #F1E7D8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
   .map-wrap img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none}
-  .pin{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:3px;
+  .pin{position:absolute;transform:translate(-50%,-122%);display:inline-flex;align-items:center;gap:3px;
     padding:4px 8px;border-radius:999px;border:1px solid #E8DED0;background:rgba(255,253,249,.95);
     color:#5E544B;font-size:9.6px;font-weight:800;letter-spacing:-.25px;white-space:nowrap;line-height:1.15;
     box-shadow:0 2px 7px rgba(120,95,70,.16);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
     min-height:22px;z-index:2;transition:transform .12s ease,background .15s ease}
   .pin .pe{font-size:10px;line-height:1}
-  .pin:active{transform:translate(-50%,-50%) scale(.94)}
+  .pin:active{transform:translate(-50%,-122%) scale(.94)}
   .pin.on{background:var(--brown);border-color:var(--brown-dark);color:#fff;
-    box-shadow:0 4px 12px rgba(75,51,35,.32);transform:translate(-50%,-50%) scale(1.06)}
+    box-shadow:0 4px 12px rgba(75,51,35,.32);transform:translate(-50%,-122%) scale(1.06)}
   .map-hint{margin:8px 2px 0;text-align:center;font-size:10.2px;font-weight:700;color:#A2937F;letter-spacing:-.2px}
 
   /* ── character detail (right under the map) ── */
@@ -268,6 +268,10 @@
     box-shadow:0 8px 22px rgba(58,50,43,.28);max-width:88vw;text-align:center}
   .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
+  @media (max-width:420px){
+    .pin{font-size:9px;padding:3px 6px;min-height:20px;gap:2px}
+    .pin .pe{font-size:9px}
+  }
   @media (max-width:359px){
     .card p{font-size:9.9px}
     .stat b{font-size:10.2px}
@@ -813,7 +817,7 @@ function renderRoom(id){
   var r = ROOMS[id] || ROOMS.hq;
   var html = '<div class="dp-head">'
     + '<div class="dp-name"><span class="dp-emoji">' + r.emoji + '</span>'
-    + '<div><b>' + r.emoji + " " + esc(r.name) + '</b><em>' + esc(r.role) + '</em></div></div>'
+    + '<div><b>' + esc(r.name) + '</b><em>' + esc(r.role) + '</em></div></div>'
     + '<span class="tag ' + (r.tag || "") + '">' + esc(r.status) + '</span></div>';
   for (var i = 0; i < r.items.length; i++){
     html += '<div class="dp-item"><b>' + r.items[i][0] + '</b><span>' + r.items[i][1] + '</span></div>';
