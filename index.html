@@ -242,11 +242,11 @@
   .menu-item .ar{margin-left:auto;color:#C4B7A8;font-size:13px}
 
   /* toast */
-  .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,8px);
+  .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,8px);
     background:#3A322B;color:#fff;font-size:11.6px;font-weight:700;padding:9px 16px;border-radius:99px;
-    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;box-shadow:0 8px 22px rgba(58,50,43,.28);
-    max-width:88vw;text-align:center}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s;
+    box-shadow:0 8px 22px rgba(58,50,43,.28);max-width:88vw;text-align:center}
+  .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
   @media (max-width:359px){
     .card p{font-size:9.9px}
@@ -490,7 +490,7 @@
         </h2>
         <span class="tag" id="briefTag">11/30 최신</span>
       </div>
-      <p class="note" id="briefMeta" style="margin-bottom:9px">2026-11-30 월 · ☀️ 맑음 8→16℃</p>
+      <p class="note" id="briefMeta" style="margin-bottom:9px">2026-11-30 월 · 맑음 8→16℃</p>
       <p class="note" id="briefSummary" style="color:#6B6057">오늘은 확인할 일 5건이에요. 답장·결제 링크와 환불 입금을 먼저 보고, 나머지는 이번 주 안에 하나씩 정리해요.</p>
       <div class="divider"></div>
       <div id="briefList"></div>
@@ -554,7 +554,7 @@
 <div class="sheet" id="sheet-brief" role="dialog" aria-modal="true" aria-label="오늘 브리핑 요약">
   <div class="handle"></div>
   <h2>✨ 오늘 브리핑</h2>
-  <p class="sub" id="sheetBriefMeta">2026-11-30 월 · ☀️ 맑음 8→16℃</p>
+  <p class="sub" id="sheetBriefMeta">2026-11-30 월 · 맑음 8→16℃</p>
   <p class="note" id="sheetBriefSummary" style="color:#6B6057;margin-bottom:10px"></p>
   <div id="sheetBriefList"></div>
   <button class="save" style="margin-top:12px" onclick="closeSheets();go('brief')">브리핑 전체 보기</button>
@@ -576,7 +576,7 @@
   <p class="note" style="margin-top:8px">이 페이지는 공개 주소예요. 이름·연락처·주소·예약번호 같은 개인정보는 담지 않아요.</p>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ════════════════════════════════════════════════════════════
@@ -669,7 +669,7 @@ function toast(msg){
   t.textContent = msg;
   t.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); t.textContent = ''; }, 1900);
 }
 
 /* ── 데이터 그리기 ── */
@@ -706,14 +706,14 @@ function renderAll(){
 
   // 브리핑 탭
   document.getElementById('briefTag').textContent = D.shortDate + ' 최신';
-  document.getElementById('briefMeta').textContent = D.dateLabel + ' · ' + D.weather.icon + ' ' + D.weather.range;
+  document.getElementById('briefMeta').textContent = D.dateLabel + ' · ' + D.weather.range;
   document.getElementById('briefSummary').textContent = D.summary;
   renderBriefList(document.getElementById('briefList'));
   document.getElementById('pendingTag').textContent = D.pending.length + '건';
   renderBriefList(document.getElementById('pendingList'));
 
   // 브리핑 시트
-  document.getElementById('sheetBriefMeta').textContent = D.dateLabel + ' · ' + D.weather.icon + ' ' + D.weather.range;
+  document.getElementById('sheetBriefMeta').textContent = D.dateLabel + ' · ' + D.weather.range;
   document.getElementById('sheetBriefSummary').textContent = D.summary;
 
   // 정기
