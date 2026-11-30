@@ -173,6 +173,12 @@
   .empty{font-size:11px;color:#AFA396;font-weight:600;padding:6px 0 2px}
 
   /* regular */
+  .up{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #F6EFE4}
+  .up:first-child{padding-top:0}
+  .up:last-child{border-bottom:0;padding-bottom:0}
+  .up .when{font-size:11px;font-weight:800;color:#8C6E2E;background:#FAF0D6;border-radius:9px;padding:5px 8px;
+    white-space:nowrap;min-width:86px;text-align:center}
+  .up .what{font-size:12.1px;font-weight:700;color:var(--ink-soft)}
   .reg{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid #F6EFE4}
   .reg:first-of-type{padding-top:2px}
   .reg:last-child{border-bottom:0;padding-bottom:0}
@@ -466,6 +472,17 @@
     <div class="panel" style="margin-top:2px">
       <div class="panel-head">
         <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.7"/></svg>
+          다음 알림
+        </h2>
+        <span class="tag" id="nextTag">예정</span>
+      </div>
+      <div id="upcomingList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v3M15.5 3.5v3"/></svg>
           돌아가고 있는 정기 작업
         </h2>
@@ -623,6 +640,13 @@ var BRIEFING_DATA = {
       note: "후기·회원가입이 필요 없는 것만 골라 응모해요." },
     { icon: "📈", title: "퇴직연금 점검", when: "매월 18일 10:00",
       note: "수익률을 보고, 바꿀 만한 시점이면 먼저 말씀드려요." }
+  ],
+
+  /* 다음에 울릴 알림 (가까운 순서) */
+  upcoming: [
+    { when: "12/1 화 06:10", what: "평일 모닝콜" },
+    { when: "12/1 화 10:00", what: "웹 경품 응모" },
+    { when: "12/18 금 10:00", what: "퇴직연금 점검" }
   ]
 };
 
@@ -727,6 +751,14 @@ function renderAll(){
   }
   document.getElementById('regularList').innerHTML = regHtml;
   document.getElementById('regularTag').textContent = D.regular.length + '건 가동';
+
+  // 다음 알림
+  var upHtml = '';
+  for (var u = 0; u < D.upcoming.length; u++){
+    upHtml += '<div class="up"><span class="when">' + esc(D.upcoming[u].when) + '</span>'
+            + '<span class="what">' + esc(D.upcoming[u].what) + '</span></div>';
+  }
+  document.getElementById('upcomingList').innerHTML = upHtml;
 
   // 오늘의 한 줄 링크용
   renderMgrTasks();

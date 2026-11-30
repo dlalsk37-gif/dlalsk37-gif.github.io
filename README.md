@@ -15,3 +15,4 @@
 - `greeting`, `summary`, `todayLine`
 - `pending[]` — 대기 안건 (title, note, tag: now·week·wait, tagLabel)
 - `regular[]` — 정기 작업 (icon, title, when, note)
+- `upcoming[]` — 다음에 울릴 알림 (when, what)
